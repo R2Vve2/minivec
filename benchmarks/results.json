@@ -1,0 +1,94 @@
+{
+  "n": 20000,
+  "dim": 64,
+  "rows": [
+    {
+      "index": "Flat (exact)",
+      "params": "-",
+      "recall": 1.0,
+      "qps": 218.8916160377153,
+      "build_s": 0.0,
+      "bytes_per_vec": 256
+    },
+    {
+      "index": "HNSW",
+      "params": "M=16, ef=16",
+      "recall": 0.9515,
+      "qps": 1495.8975011238147,
+      "build_s": 182.91842789994553,
+      "bytes_per_vec": 512
+    },
+    {
+      "index": "HNSW",
+      "params": "M=16, ef=32",
+      "recall": 0.9854999999999999,
+      "qps": 798.9811389346139,
+      "build_s": 182.91842789994553,
+      "bytes_per_vec": 512
+    },
+    {
+      "index": "HNSW",
+      "params": "M=16, ef=64",
+      "recall": 0.9945,
+      "qps": 531.1239991251028,
+      "build_s": 182.91842789994553,
+      "bytes_per_vec": 512
+    },
+    {
+      "index": "HNSW",
+      "params": "M=16, ef=128",
+      "recall": 0.9995,
+      "qps": 407.45985652158134,
+      "build_s": 182.91842789994553,
+      "bytes_per_vec": 512
+    },
+    {
+      "index": "IVF",
+      "params": "nlist=128, nprobe=1",
+      "recall": 0.629,
+      "qps": 5954.720309977787,
+      "build_s": 1.9073712999233976,
+      "bytes_per_vec": 256
+    },
+    {
+      "index": "IVF",
+      "params": "nlist=128, nprobe=4",
+      "recall": 0.9940000000000001,
+      "qps": 2146.406380052891,
+      "build_s": 1.9073712999233976,
+      "bytes_per_vec": 256
+    },
+    {
+      "index": "IVF",
+      "params": "nlist=128, nprobe=16",
+      "recall": 1.0,
+      "qps": 369.14024468289034,
+      "build_s": 1.9073712999233976,
+      "bytes_per_vec": 256
+    },
+    {
+      "index": "PQ",
+      "params": "m=8",
+      "recall": 0.145,
+      "qps": 291.0182597887302,
+      "build_s": 11.893409699900076,
+      "bytes_per_vec": 8
+    },
+    {
+      "index": "PQ",
+      "params": "m=16",
+      "recall": 0.29100000000000004,
+      "qps": 161.3956071826085,
+      "build_s": 23.22009820002131,
+      "bytes_per_vec": 16
+    },
+    {
+      "index": "PQ + rerank",
+      "params": "m=16, rerank=100",
+      "recall": 0.8880000000000001,
+      "qps": 177.06595689526665,
+      "build_s": 21.818788299919106,
+      "bytes_per_vec": 16
+    }
+  ]
+}

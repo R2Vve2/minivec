@@ -1,0 +1,32 @@
+[project]
+name = "minivec"
+version = "0.1.0"
+description = "A vector database from scratch: HNSW, IVF and product quantization in NumPy, metadata filters, persistence and a REST API"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.24", "fastapi>=0.110", "uvicorn>=0.29", "pydantic>=2"]
+
+[project.optional-dependencies]
+st = ["sentence-transformers>=2.6"]
+fastembed = ["fastembed>=0.3"]
+dev = ["pytest>=8", "ruff>=0.5", "httpx>=0.27"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["minivec*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 115
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E741"]

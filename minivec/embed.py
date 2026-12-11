@@ -44,7 +44,10 @@ class SentenceTransformerEmbedder:
         from sentence_transformers import SentenceTransformer
 
         self.model = SentenceTransformer(model)
-        self.dim = self.model.get_sentence_embedding_dimension()
+        # renamed in sentence-transformers 6; keep working on older versions
+        m = self.model
+        get_dim = getattr(m, "get_embedding_dimension", None) or m.get_sentence_embedding_dimension
+        self.dim = get_dim()
 
     def embed(self, texts: list[str]) -> np.ndarray:
         return np.asarray(self.model.encode(texts, normalize_embeddings=True), dtype=np.float32)

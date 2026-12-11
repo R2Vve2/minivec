@@ -72,7 +72,27 @@ col.save("data/docs")
 
 Docker: `docker build -t minivec . && docker run -p 8030:8030 -v $PWD/data:/data minivec`
 
-Real embeddings: `MINIVEC_EMBEDDER=st:sentence-transformers/all-MiniLM-L6-v2` (after `pip install -e ".[st]"`).
+### Real (semantic) embeddings
+
+The default `hashing` embedder needs no download but only matches shared words and character trigrams. For search by meaning:
+
+```bash
+pip install -e ".[st]"
+MINIVEC_EMBEDDER=st:sentence-transformers/all-MiniLM-L6-v2 uvicorn minivec.server:create_app --factory --port 8030
+```
+
+A real run with the six example notes above plus four more (gym hours, backpropagation, product quantization, molokhia), querying questions that share no words with the answer:
+
+| Query | `hashing` (default) top hit | `all-MiniLM-L6-v2` top hit |
+|---|---|---|
+| "when can I work out" | HNSW note (0.18), wrong | "The gym opens at 6 am..." (0.40) |
+| "how do neural networks learn" | HNSW note (0.11), wrong | "Backpropagation computes gradients..." (0.41) |
+| "traditional food from Egypt" | Koshari (0.27) | Molokhia (0.54), then Koshari (0.50) |
+
+Notes from running it:
+- `all-MiniLM-L6-v2` is English-only: Arabic queries return unrelated documents. For Arabic or mixed-language data use `st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (also 384-dim). Measured on the same notes plus Arabic copies: "أكل مصري تقليدي" returned the Arabic koshari note (0.74) and then the *English* one (0.57), so it also searches across languages; "الشبكات العصبية بتتعلم ازاي" returned the backpropagation notes. It is weaker on Egyptian dialect: "امتى أقدر اتمرن" ranked the gym note second (0.27 vs 0.30). Test larger multilingual models on your own queries before relying on one.
+- Every vector in a collection must come from the same model. Switching `MINIVEC_EMBEDDER` needs a new collection (or a new `MINIVEC_DATA` directory).
+- On Windows, send non-ASCII JSON (Arabic, accents) from a file with `curl --data-binary @body.json`; text typed inline in a `curl` command line can reach the server as `?????`.
 
 ## How HNSW works (short version)
 
